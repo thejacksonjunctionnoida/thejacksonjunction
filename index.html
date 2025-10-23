@@ -6,8 +6,7 @@
   <title>The Jackson Junction — Menu</title>
   <link rel="stylesheet" href="css/style.css" />
   <meta name="description" content="The Jackson Junction digital menu" />
-
-  <!-- Firebase compat libs -->
+  <!-- Firebase compat libs (easy to use without bundlers) -->
   <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
@@ -15,8 +14,8 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand" style="align-items:center;">
-        <img id="site-logo" src="assets/logo.png" alt="The Jackson Junction logo" class="logo" />
+      <div class="brand">
+        <img src="assets/logo.png" alt="The Jackson Junction logo" class="logo" />
         <div>
           <h1>The Jackson Junction</h1>
           <p class="tagline">Where Taste Meets Tradition</p>
@@ -27,19 +26,29 @@
   </header>
 
   <main class="container main">
-    <section class="intro">
-      <h2>Our Menu</h2>
-      <p class="muted">Tap an item for details. Prices shown per size option.</p>
-    </section>
+  <section class="intro">
+    <h2>Our Menu</h2>
+    <p class="muted">Search for your favorite dishes or browse by category.</p>
 
-    <section id="menu-container" class="menu-grid">
-      <!-- Menu will render here -->
-    </section>
+    <!-- 🔍 Search Bar -->
+    <input
+      type="text"
+      id="search-input"
+      class="search-bar"
+      placeholder="Search dishes..."
+      oninput="filterMenu()"
+    />
+  </section>
 
-    <section id="empty-note" class="empty-note hidden">
-      <p>No visible items found yet. Admin needs to add and publish menu items.</p>
-    </section>
-  </main>
+  <section id="menu-container" class="menu-grid">
+    <!-- Menu will render here -->
+  </section>
+
+  <section id="empty-note" class="empty-note hidden">
+    <p>No items found. Please try searching or check back later.</p>
+  </section>
+</main>
+
 
   <footer class="site-footer">
     <div class="container">
@@ -51,10 +60,11 @@
   <script src="js/firebase-init.js"></script>
   <script src="js/menu.js"></script>
   <script>
+    // small runtime touches
     document.getElementById('year').textContent = new Date().getFullYear();
+    // Initialize menu rendering after firebase-init sets db
     window.addEventListener('DOMContentLoaded', () => {
-      // initialize: load branding then menu
-      loadBranding().then(() => initMenu());
+      initMenu(); // from menu.js
     });
   </script>
 </body>

@@ -54,18 +54,101 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
 .item-actions{display:flex;gap:8px;margin-left:auto}
 .small{font-size:0.85rem;color:var(--muted)}
 
-/* visibility badge */
-.badge-hidden{background:#ffecec;color:#b23;padding:4px 8px;border-radius:8px;font-weight:700;font-size:0.82rem}
-
 /* small helpers */
 .hidden{display:none}
 .empty-note{background:var(--card);padding:16px;border-radius:12px;text-align:center;color:var(--muted)}
-
-/* QR canvas size */
-#qr-canvas{width:160px;height:160px;border-radius:8px;background:white;padding:8px}
 
 /* responsive tweaks */
 @media (max-width:700px){
   .form-row{flex-direction:column}
   .header-inner{flex-direction:column;align-items:flex-start;gap:12px}
+}
+
+
+/* ===========================
+   🔍 Search Bar
+   (replace previous search styles with these)
+=========================== */
+.search-bar {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 14px;
+  margin: 16px 0 24px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(193,154,107,0.3);
+}
+
+/* ===========================
+   🚫 Not Available Today (greyed out dishes)
+   --> removed the ::after pseudo-element to avoid duplicate label
+=========================== */
+.not-available {
+  opacity: 0.6;
+  filter: grayscale(0.4);
+  position: relative;
+}
+
+/* If you want a visual flag without the badge element (alternative),
+   uncomment and use the rule below instead of relying on JS-inserted badge:
+.not-available::after {
+  content: "🚫 Not Available Today";
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  background: rgba(255, 100, 100, 0.9);
+  color: white;
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+*/
+
+/* ===========================
+   ⭐ Featured Badge + Not-available Badge
+=========================== */
+.badges {
+  margin-top: 6px;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  margin-right: 6px;
+}
+
+.badge.featured {
+  background: #ffb400;
+}
+
+.badge.not-available-badge {
+  background: #c23;
+}
+
+/* ===========================
+   ✨ Card Hover Enhancement
+=========================== */
+.menu-card {
+  position: relative;
+  transition: all 0.2s ease-in-out;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
